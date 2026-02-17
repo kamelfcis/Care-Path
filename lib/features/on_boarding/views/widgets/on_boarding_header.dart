@@ -1,5 +1,7 @@
 import 'package:detect_ovarian_cancer/core/app_route/route_names.dart';
+import 'package:detect_ovarian_cancer/core/cache/cache_helper.dart';
 import 'package:detect_ovarian_cancer/core/components/custom_text_button.dart';
+import 'package:detect_ovarian_cancer/core/di/dependancy_injection.dart';
 import 'package:detect_ovarian_cancer/core/utilies/extensions/app_extensions.dart';
 import 'package:detect_ovarian_cancer/core/utilies/styles/app_text_styles.dart';
 import 'package:flutter/material.dart';
@@ -19,6 +21,7 @@ class OnBoardingHeader extends StatelessWidget {
           title: "Skip",
           style: AppTextStyles.title18WhiteW500,
           onPressed: () {
+            getIt<CacheHelper>().setOnBoardingSeen(true);
             context.pushReplacementScreen(RouteNames.signOrGuestScreen);
           },
         )

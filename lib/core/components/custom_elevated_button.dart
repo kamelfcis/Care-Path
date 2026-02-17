@@ -31,6 +31,8 @@ class CustomElevatedButton extends StatelessWidget {
       style: ElevatedButton.styleFrom(
         backgroundColor: backgroundColor ?? AppColors.kPrimaryColor,
         foregroundColor: forgroundColor,
+        elevation: 8,
+        shadowColor: (backgroundColor ?? AppColors.kPrimaryColor).withOpacity(0.4),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(16),
         ),

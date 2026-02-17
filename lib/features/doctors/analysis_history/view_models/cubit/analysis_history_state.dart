@@ -15,3 +15,10 @@ class AnalysisHistoryError extends AnalysisHistoryState {
 }
 
 class FilterChanged extends AnalysisHistoryState {}
+
+class ScanDeletedSuccess extends AnalysisHistoryState {}
+
+class ScanDeletedError extends AnalysisHistoryState {
+  final String message;
+  ScanDeletedError({required this.message});
+}

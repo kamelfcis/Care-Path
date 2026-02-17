@@ -17,5 +17,9 @@ class RouteNames {
   static const String analysisHistoryScreen = 'analysisHistoryScreen';
   static const String signOrGuestScreen = 'signOrGuestScreen';
     static const String analysisResultDetailsScreen = 'analysisResultDetailsScreen';
-
+  static const String profileScreen = 'profileScreen';
+  static const String changePasswordScreen = 'changePasswordScreen';
+  static const String aboutScreen = 'aboutScreen';
+  static const String subscriptionScreen = 'subscriptionScreen';
+  static const String reportsScreen = 'reportsScreen';
 }

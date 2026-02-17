@@ -14,6 +14,19 @@ class AddPatientCubit extends Cubit<AddPatientState> {
   final phoneController = TextEditingController();
   final notesController = TextEditingController();
   DateTime? selectedDate;
+
+  // Store the complete phone number with country code
+  String completePhoneNumber = '';
+
+  // Patient type: 'ovarian' or 'breast'
+  String selectedType = 'ovarian';
+
+  // method to select patient type
+  void selectType(String type) {
+    selectedType = type;
+    emit(PatientTypeSelected());
+  }
+
   // method to select date of birth
   selectDate(DateTime date) {
     selectedDate = date;
@@ -30,17 +43,20 @@ class AddPatientCubit extends Cubit<AddPatientState> {
       if (notesController.text.isEmpty) {
         notesController.text = "No notes added.";
       }
-      if (phoneController.text.length != 11) {
+      if (completePhoneNumber.isEmpty && phoneController.text.isEmpty) {
         emit(EnterValidPhoneNumber());
+        return;
       }
       try {
         emit(AddPatientLoading());
         await addData(tableName: "patients", data: {
           "full_name": fullNameController.text,
           "email": emailController.text,
-          "phone_number": phoneController.text,
+          "phone_number":
+              completePhoneNumber.isNotEmpty ? completePhoneNumber : phoneController.text,
           "date_of_birth": selectedDate!.toIso8601String(),
           "notes": notesController.text,
+          "type": selectedType,
           "doctor_id": getIt<SupabaseClient>().auth.currentUser!.id
         });
         emit(AddPatientSuccess());

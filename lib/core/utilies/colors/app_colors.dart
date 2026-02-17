@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 
 class AppColors {
-  static final Color kPrimaryColor = const Color(0xFFF1B3992);
+  static final Color kPrimaryColor = const Color(0xFF1B3992);
   static final Color kSecondColor = const Color(0xFF0F5BE7);
   static final Color kThirdColor = const Color(0xFF8A2BE2);
   static final Color kFourthColor = const Color(0xFF9D4EDD);
-  static final Color kBackgroundColor = const Color(0xFFF010702);
+  static final Color kBackgroundColor = const Color(0xFF010702);
   // container Colors
   static final Color kPrimaryContainerColor = const Color(0XFF3252B2);
   // Buttons Colors

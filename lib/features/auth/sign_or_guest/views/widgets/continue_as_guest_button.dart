@@ -21,14 +21,16 @@ class ContinueAsGuestButton extends StatelessWidget {
         children: [
           Icon(
             Icons.person_outline,
-            size: SizeConfig.height * 0.03,
-            color: AppColors.kPrimaryColor.withOpacity(0.7),
+            size: SizeConfig.height * 0.025,
+            color: Colors.white.withOpacity(0.9),
           ),
           SizedBox(width: SizeConfig.width * 0.02),
           Text(
             "Continue as Guest",
-            style: AppTextStyles.title18PrimaryColorW500.copyWith(
+            style: AppTextStyles.title18WhiteW500.copyWith(
               decoration: TextDecoration.underline,
+              decorationColor: Colors.white.withOpacity(0.8),
+              fontSize: 15,
             ),
           ),
         ],

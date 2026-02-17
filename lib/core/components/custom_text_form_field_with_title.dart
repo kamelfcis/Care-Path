@@ -33,74 +33,149 @@ class CustomTextFormFieldWithTitle extends StatefulWidget {
 class _CustomTextFormFieldWithTitleState
     extends State<CustomTextFormFieldWithTitle> {
   bool isPassword = true;
+  bool _isFocused = false;
+
   @override
   Widget build(BuildContext context) {
+    final isSmallScreen = MediaQuery.of(context).size.height < 700;
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         widget.title == null
-            ? SizedBox()
-            : Text(widget.title!, style: AppTextStyles.title16White70),
-        SizedBox(height: context.screenHeight * 0.004),
-        TextFormField(
-          style: AppTextStyles.title18White.copyWith(
-            color: Colors.white70,
-          ),
-          enabled: widget.enable,
-          cursorColor: Colors.white,
-          controller: widget.controller,
-          onChanged: widget.onChanged,
-          validator: widget.enableValidator
-              ? (value) =>
-                  value!.isEmpty ? "Field ${widget.title} is required" : null
-              : null,
-          obscureText: widget.isPassword ? isPassword : false,
-          autovalidateMode: AutovalidateMode.onUserInteraction,
-          keyboardType: widget.keyboardType,
-          decoration: InputDecoration(
-            hintText: widget.hintText,
-            filled: true,
-            fillColor: Colors.white10,
-            contentPadding: EdgeInsets.symmetric(
-              horizontal: context.screenWidth * 0.03,
-              vertical: context.screenHeight * 0.016,
+            ? const SizedBox()
+            : Padding(
+                padding: const EdgeInsets.only(left: 4, bottom: 4),
+                child: Text(
+                  widget.title!,
+                  style: AppTextStyles.title16White70.copyWith(
+                    fontSize: isSmallScreen ? 13 : 14,
+                    fontWeight: FontWeight.w500,
+                    color: Colors.white.withOpacity(0.8),
+                  ),
+                ),
+              ),
+        SizedBox(height: context.screenHeight * 0.002),
+        Focus(
+          onFocusChange: (hasFocus) {
+            setState(() {
+              _isFocused = hasFocus;
+            });
+          },
+          child: AnimatedContainer(
+            duration: const Duration(milliseconds: 250),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(14),
+              boxShadow: _isFocused
+                  ? [
+                      BoxShadow(
+                        color: Colors.white.withOpacity(0.1),
+                        blurRadius: 12,
+                        spreadRadius: 1,
+                      ),
+                    ]
+                  : [],
             ),
-            prefixIcon: widget.prefixIcon == null
-                ? null
-                : Icon(widget.prefixIcon, color: Colors.white),
-            hintStyle: AppTextStyles.title14White70,
-            
-            border: buildBorder(),
-            enabledBorder: buildBorder(),
-            focusedBorder: buildBorder(),
-            disabledBorder: buildBorder(),
-            suffixIcon: widget.isPassword
-                ? IconButton(
-                    onPressed: () {
-                      setState(() {
-                        isPassword = !isPassword;
-                      });
-                    },
-                    icon: Icon(
-                      isPassword ? Icons.visibility_off : Icons.visibility,
-                      color: Colors.white,
-                    ),
-                  )
-                : null,
+            child: TextFormField(
+              style: AppTextStyles.title18White.copyWith(
+                color: Colors.white.withOpacity(0.9),
+                fontSize: isSmallScreen ? 15 : 16,
+              ),
+              enabled: widget.enable,
+              cursorColor: Colors.white,
+              controller: widget.controller,
+              onChanged: widget.onChanged,
+              validator: widget.enableValidator
+                  ? (value) =>
+                      value!.isEmpty ? "Field ${widget.title} is required" : null
+                  : null,
+              obscureText: widget.isPassword ? isPassword : false,
+              autovalidateMode: AutovalidateMode.onUserInteraction,
+              keyboardType: widget.keyboardType,
+              decoration: InputDecoration(
+                hintText: widget.hintText,
+                filled: true,
+                fillColor: _isFocused
+                    ? Colors.white.withOpacity(0.12)
+                    : Colors.white.withOpacity(0.08),
+                contentPadding: EdgeInsets.symmetric(
+                  horizontal: context.screenWidth * 0.035,
+                  vertical: isSmallScreen
+                      ? context.screenHeight * 0.014
+                      : context.screenHeight * 0.016,
+                ),
+                prefixIcon: widget.prefixIcon == null
+                    ? null
+                    : Padding(
+                        padding: const EdgeInsets.only(left: 12, right: 8),
+                        child: Icon(
+                          widget.prefixIcon,
+                          color: _isFocused
+                              ? Colors.white.withOpacity(0.9)
+                              : Colors.white.withOpacity(0.6),
+                          size: isSmallScreen ? 20 : 22,
+                        ),
+                      ),
+                prefixIconConstraints: const BoxConstraints(
+                  minWidth: 44,
+                  minHeight: 20,
+                ),
+                hintStyle: AppTextStyles.title14White70.copyWith(
+                  color: Colors.white.withOpacity(0.4),
+                  fontSize: isSmallScreen ? 13 : 14,
+                ),
+                border: _buildBorder(false),
+                enabledBorder: _buildBorder(false),
+                focusedBorder: _buildBorder(true),
+                disabledBorder: _buildBorder(false),
+                errorBorder: _buildErrorBorder(),
+                focusedErrorBorder: _buildErrorBorder(),
+                errorStyle: TextStyle(
+                  color: Colors.red.shade300,
+                  fontSize: 12,
+                ),
+                suffixIcon: widget.isPassword
+                    ? IconButton(
+                        onPressed: () {
+                          setState(() {
+                            isPassword = !isPassword;
+                          });
+                        },
+                        icon: Icon(
+                          isPassword ? Icons.visibility_off : Icons.visibility,
+                          color: Colors.white.withOpacity(0.6),
+                          size: isSmallScreen ? 20 : 22,
+                        ),
+                      )
+                    : null,
+              ),
+              textAlignVertical: TextAlignVertical.center,
+              maxLines: widget.maxLines,
+            ),
           ),
-          textAlignVertical: TextAlignVertical.center,
-          maxLines: widget.maxLines,
         ),
       ],
     );
   }
 
-  OutlineInputBorder buildBorder() {
+  OutlineInputBorder _buildBorder(bool focused) {
     return OutlineInputBorder(
-      borderRadius: BorderRadius.circular(16),
+      borderRadius: BorderRadius.circular(14),
       borderSide: BorderSide(
-        color: Colors.white70,
-        width: 0.5,
+        color: focused
+            ? Colors.white.withOpacity(0.5)
+            : Colors.white.withOpacity(0.2),
+        width: focused ? 1.5 : 1,
+      ),
+    );
+  }
+
+  OutlineInputBorder _buildErrorBorder() {
+    return OutlineInputBorder(
+      borderRadius: BorderRadius.circular(14),
+      borderSide: BorderSide(
+        color: Colors.red.shade300.withOpacity(0.7),
+        width: 1,
       ),
     );
   }

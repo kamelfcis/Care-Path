@@ -26,6 +26,8 @@ class SignInCubit extends Cubit<SignInState> {
           password: passwordController.text,
         );
         await saveDoctorData();
+        // Save login state persistently
+        await getIt<CacheHelper>().setLoggedIn(true);
         emit(SignInSuccess());
       } on Exception catch (e) {
         emit(SignInFailure(message: e.toString()));

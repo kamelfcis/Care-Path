@@ -1,8 +1,11 @@
+import 'dart:developer';
+
 import 'package:bloc/bloc.dart';
 import 'package:meta/meta.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:detect_ovarian_cancer/core/di/dependancy_injection.dart';
 import 'package:detect_ovarian_cancer/core/network/supabase/database/get_data_with_spacific_id.dart';
+import 'package:detect_ovarian_cancer/core/network/supabase/database/remove_data.dart';
 import 'package:detect_ovarian_cancer/features/doctors/scan/models/scan_result_model.dart';
 part 'analysis_history_state.dart';
 
@@ -40,6 +43,30 @@ class AnalysisHistoryCubit extends Cubit<AnalysisHistoryState> {
       emit(AnalysisHistoryLoaded());
     } catch (e) {
       emit(AnalysisHistoryError(message: e.toString()));
+    }
+  }
+
+  /// Delete a scan by its ID
+  Future<void> deleteScan(String scanId) async {
+    try {
+      await removeData(
+        tableName: 'patient_scans',
+        data: {'id': scanId},
+      );
+
+      // Remove from all local lists
+      allScans.removeWhere((s) => s.id == scanId);
+      weekScans.removeWhere((s) => s.id == scanId);
+      monthScans.removeWhere((s) => s.id == scanId);
+      yearScans.removeWhere((s) => s.id == scanId);
+      visibleScans.removeWhere((s) => s.id == scanId);
+
+      emit(ScanDeletedSuccess());
+      // Re-apply current filter to refresh UI
+      filterByDate(index: selectedFilterIndex);
+    } catch (e) {
+      log('Delete scan error: $e');
+      emit(ScanDeletedError(message: e.toString()));
     }
   }
 

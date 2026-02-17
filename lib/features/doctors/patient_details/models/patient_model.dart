@@ -5,6 +5,8 @@ class PatientModel {
   final DateTime dateOfBirth;
   final String phoneNumber;
   final String? notes;
+  final String type; // 'ovarian' or 'breast'
+
   PatientModel({
     required this.id,
     required this.name,
@@ -12,7 +14,9 @@ class PatientModel {
     required this.dateOfBirth,
     required this.phoneNumber,
     this.notes,
+    this.type = 'ovarian',
   });
+
   factory PatientModel.fromJson(Map<String, dynamic> json) {
     return PatientModel(
       id: json['id'] as String,
@@ -21,6 +25,7 @@ class PatientModel {
       dateOfBirth: DateTime.parse(json['date_of_birth'] as String),
       phoneNumber: json['phone_number'] as String,
       notes: json['notes'] as String?,
+      type: json['type'] as String? ?? 'ovarian',
     );
   }
 
@@ -32,6 +37,7 @@ class PatientModel {
       'date_of_birth': dateOfBirth.toIso8601String(),
       'phone_number': phoneNumber,
       'notes': notes,
+      'type': type,
     };
   }
 }

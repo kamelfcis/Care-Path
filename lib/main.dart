@@ -1,5 +1,7 @@
 import 'package:custom_quick_alert/custom_quick_alert.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
+import 'package:flutter_stripe/flutter_stripe.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'dart:async';
 import 'package:device_preview/device_preview.dart';
@@ -10,10 +12,16 @@ import 'package:birth_picker/birth_picker.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await initializeDateFormatting();
+
+  // Load environment variables
+  await dotenv.load(fileName: ".env");
+
+  // Initialize Stripe
+  Stripe.publishableKey = dotenv.env['STRIPE_PUBLISHABLE_KEY'] ?? '';
+
   await Supabase.initialize(
-    url: "https://zfiimcxkisvhwlmfwshd.supabase.co",
-    anonKey:
-        "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpmaWltY3hraXN2aHdsbWZ3c2hkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjE3MTI0NDEsImV4cCI6MjA3NzI4ODQ0MX0.-FOY3FsIqn6K_hS-A3YqPE3v1gQKPmtKX4yExZwFY0w",
+    url: dotenv.env['SUPABASE_URL'] ?? '',
+    anonKey: dotenv.env['SUPABASE_ANON_KEY'] ?? '',
   );
   await setupDI();
   runApp(

@@ -1,6 +1,8 @@
 import 'package:detect_ovarian_cancer/core/app_route/route_names.dart';
+import 'package:detect_ovarian_cancer/core/cache/cache_helper.dart';
 import 'package:detect_ovarian_cancer/core/components/custom_elevavted_button_with_title.dart';
 import 'package:detect_ovarian_cancer/core/constants/app_constants.dart';
+import 'package:detect_ovarian_cancer/core/di/dependancy_injection.dart';
 import 'package:detect_ovarian_cancer/core/utilies/extensions/app_extensions.dart';
 import 'package:detect_ovarian_cancer/core/utilies/sizes/sized_config.dart';
 import 'package:detect_ovarian_cancer/features/on_boarding/view_models/cubit/on_boarding_cubit.dart';
@@ -19,7 +21,8 @@ class OnBoardingScreenBody extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocListener<OnBoardingCubit, int>(
       listener: (context, state) {
-        if (state == AppConstants.onBoardingList.length - 1) {
+        if (state == AppConstants.onBoardingList.length) {
+          getIt<CacheHelper>().setOnBoardingSeen(true);
           context.pushReplacementScreen(
             RouteNames.signOrGuestScreen,
           );

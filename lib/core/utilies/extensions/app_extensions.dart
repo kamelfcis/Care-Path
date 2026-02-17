@@ -1,12 +1,8 @@
-import 'package:detect_ovarian_cancer/app/my_app.dart';
 import 'package:flutter/material.dart';
 
 extension AppExtensions on BuildContext {
-  //features/auth/cubit
-  // CustomerSignUpCubit get CustomerSignUpCubit => read<CustomerSignUpCubit>();
-  // SignInCubit get signInCubit => read<SignInCubit>();
-  double get screenWidth => MediaQuery.of(navigatorKey.currentContext!).size.width;
-  double get screenHeight => MediaQuery.of(navigatorKey.currentContext!).size.height;
+  double get screenWidth => MediaQuery.of(this).size.width;
+  double get screenHeight => MediaQuery.of(this).size.height;
   // ForgetPasswordCubit get forgetPasswordCubit => read<ForgetPasswordCubit>();
 
   // navigation

@@ -60,4 +60,40 @@ class CacheHelper {
     Map<String, dynamic> userMap = jsonDecode(userJson);
     return DoctorModel.fromJson(userMap);
   }
+
+  //! Save login state
+  Future<bool> setLoggedIn(bool value) async {
+    return await sharedPreferences.setBool('isLoggedIn', value);
+  }
+
+  //! Check if user is logged in
+  bool get isLoggedIn {
+    return sharedPreferences.getBool('isLoggedIn') ?? false;
+  }
+
+  //! Save onboarding seen
+  Future<bool> setOnBoardingSeen(bool value) async {
+    return await sharedPreferences.setBool('onBoardingSeen', value);
+  }
+
+  //! Check if onboarding was seen
+  bool get isOnBoardingSeen {
+    return sharedPreferences.getBool('onBoardingSeen') ?? false;
+  }
+
+  //! Clear login data (for logout)
+  Future<void> clearLoginData() async {
+    await sharedPreferences.remove('isLoggedIn');
+    await sharedPreferences.remove('doctor');
+  }
+
+  //! Save language preference
+  Future<bool> setLanguage(String langCode) async {
+    return await sharedPreferences.setString('language', langCode);
+  }
+
+  //! Get language preference
+  String get language {
+    return sharedPreferences.getString('language') ?? 'en';
+  }
 }

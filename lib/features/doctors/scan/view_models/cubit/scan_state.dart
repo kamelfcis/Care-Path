@@ -35,3 +35,6 @@ final class ScanImagePickedFailure extends ScanState {
 
 //
 final class SelectPatient extends ScanState {}
+
+//
+final class ScanLimitReached extends ScanState {}

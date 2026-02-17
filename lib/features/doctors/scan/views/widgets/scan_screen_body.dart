@@ -1,5 +1,8 @@
 import 'package:custom_quick_alert/custom_quick_alert.dart';
+import 'package:detect_ovarian_cancer/core/di/dependancy_injection.dart';
 import 'package:detect_ovarian_cancer/features/splash/views/widgets/gradient_body.dart';
+import 'package:detect_ovarian_cancer/features/subscription/services/subscription_service.dart';
+import 'package:detect_ovarian_cancer/features/subscription/views/widgets/upgrade_dialog.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:detect_ovarian_cancer/core/app_route/route_names.dart';
 import 'package:detect_ovarian_cancer/core/components/custom_circular_progress_indecator.dart';
@@ -12,6 +15,7 @@ import 'package:detect_ovarian_cancer/features/doctors/scan/views/widgets/loadin
 import 'package:detect_ovarian_cancer/features/doctors/scan/views/widgets/pick_image_buttons.dart';
 import 'package:detect_ovarian_cancer/features/doctors/scan/views/widgets/scan_area.dart';
 import 'package:flutter/widgets.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 class ScanScreenBody extends StatelessWidget {
   const ScanScreenBody({
@@ -48,6 +52,19 @@ class ScanScreenBody extends StatelessWidget {
               title: "Error",
               message: state.errorMessage,
             );
+          }
+          if (state is ScanLimitReached) {
+            final subService = getIt<SubscriptionService>();
+            final doctorId =
+                getIt<SupabaseClient>().auth.currentUser?.id ?? '';
+            subService.getActiveSubscription(doctorId).then((sub) {
+              showUpgradeDialog(
+                context: context,
+                featureName: 'scan',
+                dailyLimit: sub?.dailyScanLimit ?? 1,
+                currentPlan: sub?.plan ?? 'free',
+              );
+            });
           }
         },
         buildWhen: (previous, current) =>

@@ -20,3 +20,5 @@ final class DateSelectedState extends AddPatientState {}
 final class DateNotSelected extends AddPatientState {}
 //
 final class EnterValidPhoneNumber extends AddPatientState {}
+
+final class PatientTypeSelected extends AddPatientState {}

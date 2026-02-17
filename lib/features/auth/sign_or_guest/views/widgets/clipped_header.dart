@@ -12,6 +12,12 @@ class ClippedHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final screenHeight = MediaQuery.of(context).size.height;
+    final isSmallScreen = screenHeight < 700;
+    final logoHeight = isSmallScreen 
+        ? screenHeight * 0.25 
+        : (screenHeight > 900 ? screenHeight * 0.35 : screenHeight * 0.3);
+    
     return SizedBox(
       width: double.infinity,
       height: SizeConfig.height * heightFactor,
@@ -41,25 +47,43 @@ class ClippedHeader extends StatelessWidget {
                         opacity: value,
                         child: Transform.translate(
                           offset: Offset(0, 25 * (1 - value)),
-                          child: child,
+                          child: Transform.scale(
+                            scale: 0.8 + (0.2 * value),
+                            child: child,
+                          ),
                         ),
                       );
                     },
                     child: Image.asset(
                       AppImages.logoWithoutBackgroundImage,
-                      height: SizeConfig.height * 0.3,
+                      height: logoHeight,
                       fit: BoxFit.contain,
                     ),
                   ),
 
-                  SizedBox(height: SizeConfig.height * 0.02),
+                  SizedBox(height: screenHeight * 0.02),
 
-                  Text(
-                    "Your Health, Our Priority",
-                    style: AppTextStyles.title18Black54.copyWith(
-                      color: Colors.white.withOpacity(0.9),
-                      fontWeight: FontWeight.w500,
-                      letterSpacing: 0.5,
+                  TweenAnimationBuilder<double>(
+                    tween: Tween(begin: 0, end: 1),
+                    duration: const Duration(milliseconds: 1000),
+                    curve: Curves.easeOut,
+                    builder: (context, value, child) {
+                      return Opacity(
+                        opacity: value,
+                        child: Transform.translate(
+                          offset: Offset(0, 15 * (1 - value)),
+                          child: child,
+                        ),
+                      );
+                    },
+                    child: Text(
+                      "Your Health, Our Priority",
+                      style: AppTextStyles.title18Black54.copyWith(
+                        color: Colors.white.withOpacity(0.9),
+                        fontWeight: FontWeight.w500,
+                        letterSpacing: 0.5,
+                        fontSize: isSmallScreen ? 16 : 18,
+                      ),
                     ),
                   ),
                 ],
